@@ -1,13 +1,16 @@
-## Merhaba 👋
+## Hi there 👋
 
-Tilkadi, e-ticaret ve kargo alanlarına odaklanan dijital projeler geliştirir.
+<!--
+**Tilkadi/Tilkadi** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
 
-### Odak alanları
+Here are some ideas to get you started:
 
-- E-ticaret deneyimleri
-- Kargo ve teslimat süreçleri
-- Kullanıcı odaklı dijital projeler
-
-### Bağlantılar
-
-- 🌐 [Web sitesi](https://tilkadi.github.io/Tilkadi/)
+- 🔭 I’m currently working on ...
+- 🌱 I’m currently learning ...
+- 👯 I’m looking to collaborate on ...
+- 🤔 I’m looking for help with ...
+- 💬 Ask me about ...
+- 📫 How to reach me: ...
+- 😄 Pronouns: ...
+- ⚡ Fun fact: ...
+-->
