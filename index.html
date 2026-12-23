@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tilkadi</title>
+  <meta name="description" content="Tilkadi resmi web sayfası ve proje vitrini." />
+  <meta property="og:title" content="Tilkadi" />
+  <meta property="og:description" content="Tilkadi web sitesi ve GitHub Pages yayını." />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px;
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #334155;
+      margin-bottom: 32px;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .hero {
+      background: var(--card);
+      padding: 32px;
+      border-radius: 14px;
+      margin-bottom: 24px;
+    }
+    .hero h1 { font-size: 2rem; margin-bottom: 12px; }
+    .hero p { color: var(--muted); margin-bottom: 20px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    footer {
+      border-top: 1px solid #334155;
+      padding-top: 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="logo" href="#">Tilkadi</a>
+      <span>GitHub Pages</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>Tilkadi</h1>
+        <p>
+          Bu sayfa Tilkadi projesi için hazırlanmış Türkçe HTML başlangıç dosyasıdır.
+          İçerikleri kendi ihtiyacına göre düzenleyip yayınlayabilirsin.
+        </p>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2>Hızlı Yayın</h2>
+          <p>Dosyayı <code>index.html</code> adıyla <code>Tilkadi/Tilkadi</code> deposuna yükle.</p>
+        </article>
+        <article class="card">
+          <h2>Türkçe Yapı</h2>
+          <p><code>lang="tr"</code> ve UTF-8 karakter setiyle tarayıcı uyumlu hazırlandı.</p>
+        </article>
+        <article class="card">
+          <h2>Sahiplik Notu</h2>
+          <p>Yazılım ve tasarım için patent yerine marka/telif koruması değerlendirilir.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Tilkadi — Tüm hakları saklıdır.
+    </footer>
+  </div>
+</body>
+</html>
