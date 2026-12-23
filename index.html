@@ -3,109 +3,199 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tilkadi</title>
-  <meta name="description" content="Tilkadi resmi web sayfası ve proje vitrini." />
-  <meta property="og:title" content="Tilkadi" />
-  <meta property="og:description" content="Tilkadi web sitesi ve GitHub Pages yayını." />
+  <meta name="theme-color" content="#08131f" />
+  <title>Tilkadi — E-ticaret ve Kargo</title>
+  <meta name="description" content="Tilkadi; e-ticaret ve kargo alanlarına odaklanan dijital projeler ve fikirler için bir vitrin." />
+  <meta property="og:title" content="Tilkadi — E-ticaret ve Kargo" />
+  <meta property="og:description" content="Tilkadi'nin e-ticaret ve kargo alanlarındaki proje vitrini." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tilkadi.github.io/Tilkadi/" />
+  <link rel="canonical" href="https://tilkadi.github.io/Tilkadi/" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
+      color-scheme: dark;
+      --bg: #08131f;
+      --surface: #101f2d;
+      --surface-light: #172a39;
+      --text: #f2f7f8;
+      --muted: #a7b8c1;
+      --accent: #72e0c0;
+      --accent-strong: #a4f3da;
+      --line: rgba(210, 233, 238, .13);
+      --content: 1120px;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      padding: 24px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 4px; }
+    .shell { width: min(var(--content), calc(100% - 48px)); margin-inline: auto; }
+    .site-header { display: flex; align-items: center; justify-content: space-between; min-height: 88px; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-size: 1.2rem; font-weight: 750; letter-spacing: -.04em; }
+    .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 11px; background: var(--accent); color: #081a20; font-size: 1rem; font-weight: 850; }
+    .nav { display: flex; align-items: center; gap: 30px; font-size: .92rem; }
+    .nav a { color: var(--muted); text-decoration: none; transition: color .2s ease; }
+    .nav a:hover { color: var(--text); }
+    .nav .nav-cta { color: var(--accent); }
+    .hero { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 64px; min-height: 590px; padding-block: 72px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; color: var(--accent); font-size: .78rem; font-weight: 750; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow::before { width: 25px; height: 1px; background: currentColor; content: ""; }
+    h1, h2, p { margin-top: 0; }
+    h1 { max-width: 650px; margin-bottom: 22px; font-size: clamp(3rem, 6vw, 5.25rem); line-height: 1.04; letter-spacing: -.065em; }
+    h1 span { color: var(--accent); }
+    .intro { max-width: 570px; margin-bottom: 32px; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 19px; border: 1px solid transparent; border-radius: 8px; background: var(--accent); color: #081a20; font-size: .93rem; font-weight: 750; text-decoration: none; transition: transform .2s ease, background .2s ease; }
+    .button:hover { transform: translateY(-2px); background: var(--accent-strong); }
+    .button-secondary { border-color: var(--line); background: transparent; color: var(--text); }
+    .button-secondary:hover { background: var(--surface); }
+    .visual { position: relative; display: grid; min-height: 370px; place-items: center; isolation: isolate; }
+    .visual::before { position: absolute; z-index: -1; width: min(390px, 90%); aspect-ratio: 1; border: 1px solid rgba(114, 224, 192, .2); border-radius: 50%; background: radial-gradient(circle, rgba(114, 224, 192, .13), rgba(114, 224, 192, .025) 58%, transparent 70%); content: ""; }
+    .visual::after { position: absolute; z-index: -1; width: 270px; height: 270px; border: 1px dashed rgba(210, 233, 238, .16); border-radius: 50%; content: ""; }
+    .visual-card { width: min(350px, 88%); padding: 27px; border: 1px solid rgba(210, 233, 238, .16); border-radius: 18px; background: linear-gradient(145deg, rgba(23, 42, 57, .96), rgba(13, 29, 42, .96)); box-shadow: 0 28px 80px rgba(0, 0, 0, .28); transform: rotate(-3deg); }
+    .visual-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .visual-title { font-size: .9rem; font-weight: 720; }
+    .visual-label { color: var(--muted); font-size: .72rem; }
+    .visual-row { display: flex; align-items: center; gap: 14px; margin-top: 18px; padding: 14px; border: 1px solid var(--line); border-radius: 11px; background: rgba(8, 19, 31, .45); }
+    .visual-icon { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 12px; background: rgba(114, 224, 192, .12); color: var(--accent); font-size: 1.1rem; }
+    .visual-row strong, .visual-row small { display: block; }
+    .visual-row strong { font-size: .9rem; }
+    .visual-row small { margin-top: 2px; color: var(--muted); font-size: .76rem; }
+    .section { padding-block: 62px 84px; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .section-heading .eyebrow { margin-bottom: 12px; }
+    h2 { margin-bottom: 0; font-size: clamp(1.8rem, 3vw, 2.5rem); line-height: 1.2; letter-spacing: -.045em; }
+    .section-note { max-width: 380px; margin-bottom: 3px; color: var(--muted); font-size: .95rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .card { min-height: 208px; padding: 25px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); transition: border-color .2s ease, transform .2s ease; }
+    .card:hover { transform: translateY(-3px); border-color: rgba(114, 224, 192, .45); }
+    .card-number { display: block; margin-bottom: 28px; color: var(--accent); font-size: .78rem; font-weight: 750; letter-spacing: .12em; }
+    .card h3 { margin: 0 0 8px; font-size: 1.08rem; letter-spacing: -.02em; }
+    .card p { margin-bottom: 0; color: var(--muted); font-size: .91rem; }
+    .about { display: grid; grid-template-columns: .7fr 1.3fr; gap: 56px; align-items: start; padding-block: 12px 82px; }
+    .about h2 { max-width: 300px; }
+    .about-copy { max-width: 670px; color: var(--muted); }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .site-footer { display: flex; justify-content: space-between; gap: 20px; padding-block: 22px 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: .83rem; }
+    .site-footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 760px) {
+      .shell { width: min(var(--content), calc(100% - 36px)); }
+      .site-header { min-height: 74px; }
+      .nav { gap: 16px; font-size: .84rem; }
+      .hero { grid-template-columns: 1fr; gap: 20px; min-height: auto; padding-block: 70px 56px; }
+      h1 { max-width: 590px; }
+      .visual { min-height: 330px; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      .card-number { margin-bottom: 19px; }
+      .section-heading { align-items: start; flex-direction: column; }
+      .about { grid-template-columns: 1fr; gap: 20px; padding-bottom: 62px; }
     }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 24px;
-      border-bottom: 1px solid #334155;
-      margin-bottom: 32px;
+    @media (max-width: 460px) {
+      .nav { gap: 12px; }
+      .nav a:first-child { display: none; }
+      .hero { padding-top: 58px; }
+      .intro { font-size: 1rem; }
+      .visual { min-height: 300px; }
+      .visual-card { padding: 21px; }
+      .site-footer { flex-direction: column; gap: 5px; }
     }
-    .logo {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: var(--accent);
-      text-decoration: none;
-    }
-    .hero {
-      background: var(--card);
-      padding: 32px;
-      border-radius: 14px;
-      margin-bottom: 24px;
-    }
-    .hero h1 { font-size: 2rem; margin-bottom: 12px; }
-    .hero p { color: var(--muted); margin-bottom: 20px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-    .card {
-      background: var(--card);
-      padding: 20px;
-      border-radius: 12px;
-    }
-    .card h2 { font-size: 1.1rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-    footer {
-      border-top: 1px solid #334155;
-      padding-top: 20px;
-      color: var(--muted);
-      font-size: 0.9rem;
-      text-align: center;
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <a class="logo" href="#">Tilkadi</a>
-      <span>GitHub Pages</span>
-    </header>
+  <header class="site-header shell">
+    <a class="brand" href="#baslangic" aria-label="Tilkadi ana sayfa">
+      <span class="brand-mark" aria-hidden="true">T</span>
+      <span>Tilkadi</span>
+    </a>
+    <nav class="nav" aria-label="Ana gezinme">
+      <a href="#odak-alanlari">Odak alanları</a>
+      <a href="#hakkinda">Hakkında</a>
+      <a class="nav-cta" href="https://github.com/Tilkadi/Tilkadi">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
 
-    <main>
-      <section class="hero">
-        <h1>Tilkadi</h1>
-        <p>
-          Bu sayfa Tilkadi projesi için hazırlanmış Türkçe HTML başlangıç dosyasıdır.
-          İçerikleri kendi ihtiyacına göre düzenleyip yayınlayabilirsin.
-        </p>
-      </section>
+  <main id="baslangic">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div>
+        <p class="eyebrow">E-ticaret · Kargo</p>
+        <h1 id="hero-title">Dijital deneyimi <span>daha sade</span> hale getiriyoruz.</h1>
+        <p class="intro">Tilkadi; e-ticaret ve kargo alanlarına odaklanan fikirleri, projeleri ve dijital deneyimleri bir araya getirir.</p>
+        <div class="actions">
+          <a class="button" href="#odak-alanlari">Neler yaptığımızı keşfet <span aria-hidden="true">↓</span></a>
+          <a class="button button-secondary" href="https://github.com/Tilkadi/Tilkadi">GitHub deposu <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="visual-card">
+          <div class="visual-top">
+            <span class="visual-title">Tilkadi</span>
+            <span class="visual-label">Proje vitrini</span>
+          </div>
+          <div class="visual-row">
+            <span class="visual-icon">⌂</span>
+            <span><strong>E-ticaret</strong><small>Alışveriş deneyimleri</small></span>
+          </div>
+          <div class="visual-row">
+            <span class="visual-icon">↗</span>
+            <span><strong>Kargo ve teslimat</strong><small>Sipariş yolculuğu</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <section class="grid">
+    <section class="section shell" id="odak-alanlari" aria-labelledby="focus-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Odak alanları</p>
+          <h2 id="focus-title">Fikirden dijital deneyime</h2>
+        </div>
+        <p class="section-note">Tilkadi'nin çalışma alanlarını ve proje yaklaşımını keşfedin.</p>
+      </div>
+      <div class="cards">
         <article class="card">
-          <h2>Hızlı Yayın</h2>
-          <p>Dosyayı <code>index.html</code> adıyla <code>Tilkadi/Tilkadi</code> deposuna yükle.</p>
+          <span class="card-number">01 / E-TİCARET</span>
+          <h3>Alışveriş deneyimi</h3>
+          <p>Ürün keşfini ve alışveriş adımlarını anlaşılır kılan sade dijital deneyimler.</p>
         </article>
         <article class="card">
-          <h2>Türkçe Yapı</h2>
-          <p><code>lang="tr"</code> ve UTF-8 karakter setiyle tarayıcı uyumlu hazırlandı.</p>
+          <span class="card-number">02 / KARGO</span>
+          <h3>Sipariş yolculuğu</h3>
+          <p>Kargo ve teslimat sürecini kullanıcılar için daha görünür ve kolay anlaşılır hale getiren fikirler.</p>
         </article>
         <article class="card">
-          <h2>Sahiplik Notu</h2>
-          <p>Yazılım ve tasarım için patent yerine marka/telif koruması değerlendirilir.</p>
+          <span class="card-number">03 / PROJELER</span>
+          <h3>Dijital çalışmalar</h3>
+          <p>Tilkadi çatısı altında geliştirilen projeler ve yeni fikirler için bir vitrin.</p>
         </article>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <footer>
-      © 2026 Tilkadi — Tüm hakları saklıdır.
-    </footer>
-  </div>
+    <section class="about shell" id="hakkinda" aria-labelledby="about-title">
+      <div>
+        <p class="eyebrow">Tilkadi hakkında</p>
+        <h2 id="about-title">Kullanışlılık, her adımda.</h2>
+      </div>
+      <div class="about-copy">
+        <p>Tilkadi, e-ticaret ve kargo odağındaki dijital projeleri bir araya getiren bir proje alanıdır. Amacımız, çevrimiçi alışverişten teslimata uzanan deneyimi daha anlaşılır ve erişilebilir kılan fikirleri paylaşmaktır.</p>
+        <p>Projeleri ve güncellemeleri GitHub deposunda takip edebilirsiniz.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <span>© 2026 Tilkadi. Tüm hakları saklıdır.</span>
+    <a href="https://github.com/Tilkadi/Tilkadi">GitHub'da Tilkadi <span aria-hidden="true">↗</span></a>
+  </footer>
 </body>
 </html>
